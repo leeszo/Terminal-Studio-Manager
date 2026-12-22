@@ -1,0 +1,88 @@
+TERMINAL - GUIA RAPIDO
+======================
+
+PASTAS
+------
+  bin\          comandos: ff (logo/fundo/cor) e tema (temas completos)
+  logos\        logo do fastfetch (active.txt = qual; padding.txt = desce o logo)
+  backgrounds\  fundo do terminal (background.* = qual)
+  Themes\       um tema por pasta + posh\ (oh-my-posh) + _orig\ + _backup\
+  Media\        acervo: Background\, Logo\Ascii\, Logo\Edit\, TxT\
+
+TEMAS
+-----
+  tema                     menu (mostra o ativo e os salvos)
+  tema listar
+  tema <numero|nome>       aplica (aceita parte do nome: "tema drac")
+  tema salvar [nome]       salva o estado atual como tema novo
+  tema ativo               mostra paleta/logo/fundo/opacidade/omp/icone
+  tema icone <png|ico>     troca o icone da aba do PowerShell
+  tema icone none
+  tema padding <n>         desce o logo n linhas
+  tema restaurar           volta pro _orig
+  tema pasta               abre a pasta Themes
+
+  Ou clique em Themes\<tema>\Aplicar.cmd.
+
+TEMAS PRONTOS (33)
+------------------
+  Use "tema" ou "tema listar" para ver todos, ou abra o Terminal Studio
+  para ver os 33 temas com previa. Exemplos: Atual - Arch, Bloom, Lain,
+  Lain (animado), Angel, Cat, Colorfull, Disingenuous + Ainn, Dracula,
+  Tokyo Night, Catppuccin Macchiato, Gruvbox Dark, Nord Dark, Synthwave84,
+  Kanagawa, One Dark, Rose-Pine, Ocean Dark, Hacker's Green,
+  Evangelion-Nerv, Evangelion-Seele, Eyes, Miku, Stars...
+
+  Cada tema muda: paleta do terminal (WT + WezTerm), fundo, logo,
+  opacidade e o prompt do oh-my-posh (Themes\posh\).
+
+  Os gifs de cada tema ficam DENTRO da pasta dele (Themes\<tema>\).
+
+LOGO / FUNDO / COR
+------------------
+  ff                 menu
+  ff ascii           volta pra ASCII art
+  ff logo nome       troca o logo
+  ff fundo nome      troca a imagem de fundo
+  ff fundo none      tira o fundo
+  ff cor 22          troca a cor do fundo
+  fflogo / ffframe / ffbg / ffbgimg / ffhelp
+
+COMO DESENHA
+------------
+  Windows Terminal  -> sixel (GIF mostra 1 frame)
+  WezTerm           -> kitty (GIF anima)
+  Outros            -> ASCII (.txt)
+
+NOTAS
+-----
+  - Logo e prompt aparecem em aba/shell nova.
+  - "tema padding 2" desce o logo; "tema padding 0" volta.
+  - GIF de FUNDO: o Windows Terminal anima; se o arquivo tiver 1 frame,
+    ele e estatico mesmo (ex: lain_back_azulescuro.gif = 1 frame).
+  - GIF de LOGO: no WT (sixel) aparece 1 frame; no WezTerm anima.
+    Use "ffframe 5" pra escolher o frame do logo no WT.
+
+TERMINAL STUDIO (app)
+---------------------
+  Abra pelo atalho "Terminal Studio" ou pelo executavel:
+    %LOCALAPPDATA%\Programs\Terminal Studio\Terminal Studio.exe
+  Para instalar a partir do repositorio: duplo-clique em Instalar.cmd.
+  Sem instalar (abre no navegador): app\Iniciar.cmd
+  A interface roda em janela nativa (WebView2), sem abrir navegador.
+  Tema padrao DESTE APP (somente a interface): Marin Kitagawa v.1, o CSS
+    padrao do VThemes (vsthemes.org/en/skins/discord/51368-marin-kitagawa-v1).
+    Fundo real: wallpaper oficial em cover, sem blur; acento rgb(238,237,154);
+    paineis de preto translucido. Definicao em app\ESTILO.md.
+    NAO e tema de terminal: nao existe pasta em Themes\, esquema no Windows
+    Terminal, .omp.json em Themes\posh\, fundo/logo/snapshot com esse nome.
+    O terminal nao muda ao abrir o app: o tema ativo fica em Themes\active.txt
+    (atualmente Bloom) e os temas de terminal continuam em Themes\).
+  Janela sem a barra branca do Windows: barra superior propria com arrastar,
+    minimizar, maximizar e fechar.
+  Recursos: aplicar tema, Meus temas, criar tema, layouts de prompt,
+  editor OMP, catalogo OMP, Aparencia, Windows Terminal, ASCII Lab,
+  backup/reverter/restaurar _orig.
+  Dica de desempenho: o fastfetch usa o config em %APPDATA%\fastfetch
+  (sem o modulo "OS Age", que deixava a abertura do terminal lenta).
+  O perfil precisa ficar em UTF-8 COM BOM no PowerShell 5.1.

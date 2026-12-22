@@ -1,0 +1,38 @@
+{
+    "nome":  "Lain-Blue",
+    "criado":  "2026-11-30",
+    "logo":  "laincopland_blueforte_asciiart.txt",
+    "logoPaddingTop":  0,
+    "fundo":  "lain_back_azulescuro.gif",
+    "imagemOpacidade":  0.42,
+    "opacidade":  85,
+    "icone":  null,
+    "esquema":  {
+                    "nome":  "Lain-Blue",
+                    "background":  "#070E1D",
+                    "foreground":  "#DCE7F9",
+                    "cursorColor":  "#3E7BE0",
+                    "selectionBackground":  "#1A335F",
+                    "black":  "#161C2B",
+                    "red":  "#C96F7F",
+                    "brightRed":  "#D097A7",
+                    "green":  "#65D28D",
+                    "brightGreen":  "#8DDAB0",
+                    "yellow":  "#C9BA7F",
+                    "brightYellow":  "#D0C9A7",
+                    "blue":  "#6594E3",
+                    "brightBlue":  "#8DB0EA",
+                    "purple":  "#AB6FE3",
+                    "brightPurple":  "#BC97EA",
+                    "cyan":  "#65C6E3",
+                    "brightCyan":  "#8DD2EA",
+                    "white":  "#DCE7F9",
+                    "brightWhite":  "#E0EAFA",
+                    "brightBlack":  "#434853"
+                },
+    "omp":  "lain-blue.omp.json",
+    "logoCores":  [
+                      "#3E7BE0",
+                      "#6FA8FF"
+                  ]
+}

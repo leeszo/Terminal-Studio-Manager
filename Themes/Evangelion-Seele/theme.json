@@ -1,0 +1,38 @@
+{
+    "nome":  "Evangelion-Seele",
+    "criado":  "2026-11-30",
+    "logo":  "seeleeva-asciart-redneon.txt",
+    "logoPaddingTop":  0,
+    "fundo":  "seeleeredfantasmabrancosemvoltadeumapoeiravermelhaneon_back.gif",
+    "imagemOpacidade":  0.42,
+    "opacidade":  85,
+    "icone":  null,
+    "esquema":  {
+                    "nome":  "Evangelion-Seele",
+                    "background":  "#0D0507",
+                    "foreground":  "#FFDBDE",
+                    "cursorColor":  "#FF3B4E",
+                    "selectionBackground":  "#5F171F",
+                    "black":  "#1C1416",
+                    "red":  "#E76568",
+                    "brightRed":  "#EF8C90",
+                    "green":  "#84C875",
+                    "brightGreen":  "#ACD099",
+                    "yellow":  "#E7B068",
+                    "brightYellow":  "#EFBF90",
+                    "blue":  "#848ACB",
+                    "brightBlue":  "#ACA6D3",
+                    "purple":  "#CA65CB",
+                    "brightPurple":  "#DB8CD3",
+                    "cyan":  "#84BCCB",
+                    "brightCyan":  "#ACC7D3",
+                    "white":  "#FFDBDE",
+                    "brightWhite":  "#FFDFE2",
+                    "brightBlack":  "#474143"
+                },
+    "omp":  "evangelion-seele.omp.json",
+    "logoCores":  [
+                      "#FF3B4E",
+                      "#FF8A96"
+                  ]
+}

@@ -1,0 +1,74 @@
+TERMINAL STUDIO - app customizador do terminal
+================================================
+
+O QUE E
+  Aplicativo desktop local para customizar o terminal PowerShell no
+  Windows: tema, fundo, logo ASCII, cores, prompt Oh My Posh, layouts,
+  backups e conversao de imagens em ASCII (ASCII Lab).
+
+COMO ABRIR
+  Instalado: atalho "Terminal Studio" (Area de Trabalho / Menu Iniciar)
+  ou %LOCALAPPDATA%\Programs\Terminal Studio\Terminal Studio.exe
+  Para instalar a partir do repositorio: Instalar.cmd (na raiz)
+  Sem instalar: Iniciar.cmd (roda pelo PowerShell e abre no navegador)
+  O servidor sobe em http://localhost:8765/ (se ocupada, escolhe a
+  proxima livre). A janela do executavel e propria (WebView2), sem a
+  barra branca do Windows, com botoes minimizar/maximizar/fechar.
+
+VISUAL DO APP
+  Tema padrao da interface: Marin Kitagawa v.1 (CSS padrao do VThemes),
+  com wallpaper oficial em cover, sem blur, acento #EEED9A e paineis
+  de preto translucido. Detalhes em ESTILO.md.
+  Isto e so o visual do app: o terminal real nao muda (tema ativo em
+  Themes\active.txt, atualmente Bloom).
+  O botao de paleta na barra superior troca o tema da interface.
+
+O QUE DA PRA FAZER
+  - Inicio      : ver o tema ativo, temas/layouts, combinar, checar e
+                  consertar caminhos do sistema e ver a atividade.
+  - Meus temas  : 33 temas locais com filtros e busca; aplicar, editar,
+                  ver prompt e criar tema novo com fundo/logo/layout.
+  - Layouts     : 16 modelos de prompt prontos (Sakura, Essential,
+                  Capsule, Aurora, Powerline Duo, Tokyo...). Cada layout
+                  usa as cores do tema e vira um .omp.json novo.
+                  Editor de prompt: habilitar/desabilitar elementos e
+                  trocar cores; o original fica em .bak.
+  - Outros temas: catalogo oficial do Oh My Posh com busca; importar
+                  cria uma pasta NOVA em Themes\, com paleta tirada das
+                  cores do prompt. Nada existente e sobrescrito.
+  - ASCII Lab   : converte imagens e GIFs em arte ASCII, com estilos,
+                  contraste, brilho, cor e simulador de terminal.
+  - Aparencia   : fundo, logo, padding, opacidade, 20 cores ANSI,
+                  prompt e configuracoes do Windows Terminal (fonte,
+                  cursor, padding, acrilico, abas).
+  - Backup      : snapshots automaticos; reverter Windows Terminal,
+                  WezTerm e perfil; restaurar _orig.
+  - Tutorial    : guia rapido dentro do app.
+
+COMO FUNCIONA
+  server.ps1 roda na sua maquina e serve a interface (index.html,
+  style.css, app.js). Ele le/escreve as mesmas pastas que os comandos
+  "tema" e "ff" usam:
+    Themes\<Nome>\theme.json   configuracao de cada tema
+    Themes\posh\               prompts .omp.json
+    Themes\_backup\            snapshots automaticos
+    Themes\_orig\              estado original
+    logos\  backgrounds\       assets
+  Ao aplicar, ele chama o motor Themes\_aplicar.ps1.
+  O executavel leva server.ps1 e a interface embutidos e os extrai em
+  %LOCALAPPDATA%\Terminal Studio\run\. O arquivo dados.txt (ao lado do
+  exe instalado) aponta para a pasta do repositorio.
+
+REQUISITOS
+  Windows 10/11 + PowerShell 5.1 (ja vem no Windows) + Windows Terminal.
+  Executavel: Microsoft Edge WebView2 Runtime (ja vem no Windows 11).
+  Oh My Posh e opcional para o prompt.
+  Internet so para baixar prompts do catalogo do Oh My Posh.
+
+OBSERVACOES
+  - Nada e fixo no caminho: o app acha o projeto pela propria pasta.
+  - GIF de fundo anima no Windows Terminal; GIF de logo fica 1 quadro.
+  - Abra uma ABA NOVA do terminal depois de aplicar um tema.
+  - Midias grandes (GIFs, backgrounds\, Media\) ficam fora do Git; os
+    temas funcionam com paleta, prompt e logo, e usam os arquivos que
+    estiverem na sua pasta local.

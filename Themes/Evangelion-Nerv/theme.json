@@ -1,0 +1,38 @@
+{
+    "nome":  "Evangelion-Nerv",
+    "criado":  "2026-11-30",
+    "logo":  "nervlogoavangelionred_logoasciart.txt",
+    "logoPaddingTop":  0,
+    "fundo":  "evangelionmarvermelhonapraia_back.gif",
+    "imagemOpacidade":  0.42,
+    "opacidade":  85,
+    "icone":  null,
+    "esquema":  {
+                    "nome":  "Evangelion-Nerv",
+                    "background":  "#150A0C",
+                    "foreground":  "#FADDDB",
+                    "cursorColor":  "#E5453B",
+                    "selectionBackground":  "#5C1E1C",
+                    "black":  "#23191B",
+                    "red":  "#E36765",
+                    "brightRed":  "#EB8E8C",
+                    "green":  "#80CA72",
+                    "brightGreen":  "#A8D196",
+                    "yellow":  "#E3B165",
+                    "brightYellow":  "#EBC08C",
+                    "blue":  "#808CC8",
+                    "brightBlue":  "#A8A7D0",
+                    "purple":  "#C667C8",
+                    "brightPurple":  "#D78ED0",
+                    "cyan":  "#80BDC8",
+                    "brightCyan":  "#A8C9D0",
+                    "white":  "#FADDDB",
+                    "brightWhite":  "#FBE1DF",
+                    "brightBlack":  "#4D4546"
+                },
+    "omp":  "evangelion-nerv.omp.json",
+    "logoCores":  [
+                      "#E5453B",
+                      "#F2A03D"
+                  ]
+}

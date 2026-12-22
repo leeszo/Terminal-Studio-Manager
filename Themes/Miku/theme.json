@@ -1,0 +1,38 @@
+{
+    "nome":  "Miku",
+    "criado":  "2026-11-30",
+    "logo":  "..\\..\\logos\\TxT\\shizuku.txt",
+    "logoPaddingTop":  0,
+    "fundo":  "miku_back_azulcomumpoucodebranco.gif",
+    "imagemOpacidade":  0.42,
+    "opacidade":  85,
+    "icone":  null,
+    "esquema":  {
+                    "nome":  "Miku",
+                    "background":  "#061428",
+                    "foreground":  "#DBF5F3",
+                    "cursorColor":  "#39C5BB",
+                    "selectionBackground":  "#17505A",
+                    "black":  "#152235",
+                    "red":  "#C87B79",
+                    "brightRed":  "#CFA3A1",
+                    "green":  "#65DE87",
+                    "brightGreen":  "#8CE6AA",
+                    "yellow":  "#C8C679",
+                    "brightYellow":  "#CFD5A1",
+                    "blue":  "#65A0DD",
+                    "brightBlue":  "#8CBCE4",
+                    "purple":  "#AA7BDD",
+                    "brightPurple":  "#BBA3E4",
+                    "cyan":  "#65D2DD",
+                    "brightCyan":  "#8CDDE4",
+                    "white":  "#DBF5F3",
+                    "brightWhite":  "#DFF6F4",
+                    "brightBlack":  "#424C5C"
+                },
+    "omp":  "miku.omp.json",
+    "logoCores":  [
+                      "#39C5BB",
+                      "#7FE3DE"
+                  ]
+}

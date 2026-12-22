@@ -1,0 +1,55 @@
+{
+    "$schema":  "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+    "version":  3,
+    "final_space":  true,
+    "blocks":  [
+                   {
+                       "type":  "prompt",
+                       "alignment":  "left",
+                       "segments":  [
+                                        {
+                                            "type":  "path",
+                                            "style":  "powerline",
+                                            "powerline_symbol":  "",
+                                            "foreground":  "#1F1F28",
+                                            "background":  "#7E9CD8",
+                                            "properties":  {
+                                                               "style":  "folder",
+                                                               "home_icon":  "~",
+                                                               "folder_separator_icon":  "/",
+                                                               "max_depth":  3
+                                                           }
+                                        },
+                                        {
+                                            "type":  "git",
+                                            "style":  "powerline",
+                                            "powerline_symbol":  "",
+                                            "foreground":  "#1F1F28",
+                                            "background":  "#957FB8",
+                                            "properties":  {
+                                                               "branch_icon":  "",
+                                                               "fetch_status":  false
+                                                           }
+                                        },
+                                        {
+                                            "type":  "status",
+                                            "style":  "powerline",
+                                            "powerline_symbol":  "",
+                                            "foreground":  "#1F1F28",
+                                            "background":  "#C34043",
+                                            "properties":  {
+                                                               "always_enabled":  false
+                                                           }
+                                        },
+                                        {
+                                            "type":  "time",
+                                            "style":  "plain",
+                                            "foreground":  "#727169",
+                                            "properties":  {
+                                                               "time_format":  "15:04"
+                                                           }
+                                        }
+                                    ]
+                   }
+               ]
+}

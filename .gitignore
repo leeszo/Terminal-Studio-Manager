@@ -1,0 +1,19 @@
+# Estado local e mídias grandes (fora do Git)
+Themes/_backup/
+Themes/_orig/
+Themes/_removidos*/
+Themes/CreateNewsThems/
+Themes/**/*.gif
+backgrounds/
+Media/
+
+# Cache e arquivos temporários do app
+app/cache/
+app/porta.txt
+app/desktop/dados.txt
+porta.txt
+*.log
+*.bak
+*.tmp
+Thumbs.db
+desktop.ini

@@ -1,0 +1,38 @@
+{
+    "nome":  "Stars",
+    "criado":  "2026-11-30",
+    "logo":  "stars_white_asciiart.txt",
+    "logoPaddingTop":  0,
+    "fundo":  "disingenuous_bckgrd.gif",
+    "imagemOpacidade":  0.42,
+    "opacidade":  85,
+    "icone":  null,
+    "esquema":  {
+                    "nome":  "Stars",
+                    "background":  "#07070F",
+                    "foreground":  "#FBFBFD",
+                    "cursorColor":  "#E8E8F5",
+                    "selectionBackground":  "#54545D",
+                    "black":  "#16161D",
+                    "red":  "#E48183",
+                    "brightRed":  "#EBA8AA",
+                    "green":  "#81E490",
+                    "brightGreen":  "#A8EBB3",
+                    "yellow":  "#E4CB83",
+                    "brightYellow":  "#EBDBAA",
+                    "blue":  "#81A6E6",
+                    "brightBlue":  "#A8C1ED",
+                    "purple":  "#C681E6",
+                    "brightPurple":  "#D7A8ED",
+                    "cyan":  "#81D7E6",
+                    "brightCyan":  "#A8E3ED",
+                    "white":  "#FBFBFD",
+                    "brightWhite":  "#FBFBFD",
+                    "brightBlack":  "#434349"
+                },
+    "omp":  "stars.omp.json",
+    "logoCores":  [
+                      "#E8E8F5",
+                      "#9AA0C8"
+                  ]
+}

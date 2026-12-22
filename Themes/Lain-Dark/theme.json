@@ -1,0 +1,38 @@
+{
+    "nome":  "Lain-Dark",
+    "criado":  "2026-11-30",
+    "logo":  "lain_logo_asciiart_azulclarocomverdeclaro.txt",
+    "logoPaddingTop":  0,
+    "fundo":  "lain_back_azulclarocomverdeclaro.gif",
+    "imagemOpacidade":  0.42,
+    "opacidade":  85,
+    "icone":  null,
+    "esquema":  {
+                    "nome":  "Lain-Dark",
+                    "background":  "#05090F",
+                    "foreground":  "#E8F5FB",
+                    "cursorColor":  "#7FC8E8",
+                    "selectionBackground":  "#2E4A59",
+                    "black":  "#14181D",
+                    "red":  "#D37C81",
+                    "brightRed":  "#DBA3A8",
+                    "green":  "#70DF8E",
+                    "brightGreen":  "#97E6B1",
+                    "yellow":  "#D3C681",
+                    "brightYellow":  "#DBD5A8",
+                    "blue":  "#70A1E4",
+                    "brightBlue":  "#97BCEB",
+                    "purple":  "#B67CE4",
+                    "brightPurple":  "#C6A3EB",
+                    "cyan":  "#70D2E4",
+                    "brightCyan":  "#97DEEB",
+                    "white":  "#E8F5FB",
+                    "brightWhite":  "#EBF6FB",
+                    "brightBlack":  "#414449"
+                },
+    "omp":  "lain-dark.omp.json",
+    "logoCores":  [
+                      "#7FC8E8",
+                      "#8CE0B8"
+                  ]
+}

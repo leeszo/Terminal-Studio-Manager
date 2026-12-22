@@ -1,0 +1,38 @@
+{
+    "nome":  "Lain-Brown",
+    "criado":  "2026-11-30",
+    "logo":  "Lain-asciart-marron escurocomumpoucodeazul.txt",
+    "logoPaddingTop":  0,
+    "fundo":  "1366108cbfc6763d1ec8664d8d89f0da.gif",
+    "imagemOpacidade":  0.42,
+    "opacidade":  85,
+    "icone":  null,
+    "esquema":  {
+                    "nome":  "Lain-Brown",
+                    "background":  "#171008",
+                    "foreground":  "#F3EAE1",
+                    "cursorColor":  "#C08A5A",
+                    "selectionBackground":  "#503924",
+                    "black":  "#251E17",
+                    "red":  "#DD726A",
+                    "brightRed":  "#E59991",
+                    "green":  "#7AD577",
+                    "brightGreen":  "#A2DC9B",
+                    "yellow":  "#DDBC6A",
+                    "brightYellow":  "#E5CC91",
+                    "blue":  "#7A97CD",
+                    "brightBlue":  "#A2B2D5",
+                    "purple":  "#C072CD",
+                    "brightPurple":  "#D199D5",
+                    "cyan":  "#7AC8CD",
+                    "brightCyan":  "#A2D4D5",
+                    "white":  "#F3EAE1",
+                    "brightWhite":  "#F4EDE5",
+                    "brightBlack":  "#4F4943"
+                },
+    "omp":  "lain-brown.omp.json",
+    "logoCores":  [
+                      "#C08A5A",
+                      "#5E86B8"
+                  ]
+}

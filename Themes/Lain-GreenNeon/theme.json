@@ -1,0 +1,38 @@
+{
+    "nome":  "Lain-GreenNeon",
+    "criado":  "2026-11-30",
+    "logo":  "..\\..\\logos\\TxT\\ghost hu tao.txt",
+    "logoPaddingTop":  0,
+    "fundo":  "lainneongreen_back.gif",
+    "imagemOpacidade":  0.42,
+    "opacidade":  85,
+    "icone":  null,
+    "esquema":  {
+                    "nome":  "Lain-GreenNeon",
+                    "background":  "#04120A",
+                    "foreground":  "#D9FFE4",
+                    "cursorColor":  "#2BFF6E",
+                    "selectionBackground":  "#11632C",
+                    "black":  "#132019",
+                    "red":  "#C6846D",
+                    "brightRed":  "#CDAC95",
+                    "green":  "#62E77B",
+                    "brightGreen":  "#8AEF9E",
+                    "yellow":  "#C6CF6D",
+                    "brightYellow":  "#CDDE95",
+                    "blue":  "#62A9D0",
+                    "brightBlue":  "#8AC5D8",
+                    "purple":  "#A884D0",
+                    "brightPurple":  "#B9ACD8",
+                    "cyan":  "#62DBD0",
+                    "brightCyan":  "#8AE7D8",
+                    "white":  "#D9FFE4",
+                    "brightWhite":  "#DEFFE7",
+                    "brightBlack":  "#404B45"
+                },
+    "omp":  "lain-greenneon.omp.json",
+    "logoCores":  [
+                      "#2BFF6E",
+                      "#9BFF57"
+                  ]
+}

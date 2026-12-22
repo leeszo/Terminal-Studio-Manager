@@ -1,0 +1,38 @@
+{
+    "nome":  "Lain-Claro",
+    "criado":  "2026-11-30",
+    "logo":  "lain_logo_bluecomverdeclaro.txt",
+    "logoPaddingTop":  0,
+    "fundo":  "lai_logo_asciiart_bluecomverdeagua.gif",
+    "imagemOpacidade":  0.42,
+    "opacidade":  85,
+    "icone":  null,
+    "esquema":  {
+                    "nome":  "Lain-Claro",
+                    "background":  "#081428",
+                    "foreground":  "#DEEBF9",
+                    "cursorColor":  "#4A8FE0",
+                    "selectionBackground":  "#1E3E67",
+                    "black":  "#172235",
+                    "red":  "#CB727F",
+                    "brightRed":  "#D29AA7",
+                    "green":  "#67D68D",
+                    "brightGreen":  "#8FDDB0",
+                    "yellow":  "#CBBD7F",
+                    "brightYellow":  "#D2CCA7",
+                    "blue":  "#6797E3",
+                    "brightBlue":  "#8FB3EA",
+                    "purple":  "#AD72E3",
+                    "brightPurple":  "#BE9AEA",
+                    "cyan":  "#67C9E3",
+                    "brightCyan":  "#8FD5EA",
+                    "white":  "#DEEBF9",
+                    "brightWhite":  "#E2EDFA",
+                    "brightBlack":  "#434C5C"
+                },
+    "omp":  "lain-claro.omp.json",
+    "logoCores":  [
+                      "#4A8FE0",
+                      "#6FE0C0"
+                  ]
+}

@@ -1,0 +1,38 @@
+{
+    "nome":  "Flower Cherry",
+    "criado":  "2026-11-30",
+    "logo":  "flowercherryblossompink_asciiartlogo.txt",
+    "logoPaddingTop":  0,
+    "fundo":  "e40311e60a2bd9b924e8ff98b5fd2a2a.gif",
+    "imagemOpacidade":  0.42,
+    "opacidade":  85,
+    "icone":  null,
+    "esquema":  {
+                    "nome":  "Flower Cherry",
+                    "background":  "#1B0F16",
+                    "foreground":  "#FCEDF3",
+                    "cursorColor":  "#F2A0C0",
+                    "selectionBackground":  "#644050",
+                    "black":  "#291D24",
+                    "red":  "#E5757A",
+                    "brightRed":  "#ED9DA2",
+                    "green":  "#82D888",
+                    "brightGreen":  "#AAE0AB",
+                    "yellow":  "#E5C07A",
+                    "brightYellow":  "#EDCFA2",
+                    "blue":  "#829ADD",
+                    "brightBlue":  "#AAB6E5",
+                    "purple":  "#C875DD",
+                    "brightPurple":  "#D99DE5",
+                    "cyan":  "#82CCDD",
+                    "brightCyan":  "#AAD7E5",
+                    "white":  "#FCEDF3",
+                    "brightWhite":  "#FCEFF4",
+                    "brightBlack":  "#52494E"
+                },
+    "omp":  "flower-cherry.omp.json",
+    "logoCores":  [
+                      "#F2A0C0",
+                      "#C96FA8"
+                  ]
+}

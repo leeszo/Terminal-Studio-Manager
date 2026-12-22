@@ -1,0 +1,94 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 4,
+  "final_space": true,
+  "console_title_template": "{{.Folder}}",
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "text",
+          "style": "powerline",
+          "leading_powerline_symbol": "\ue0b6",
+          "powerline_symbol": "\ue0b0",
+          "background": "#C77DF0",
+          "foreground": "#0B0710",
+          "template": " \ue62a "
+        },
+        {
+          "type": "text",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "background": "#8A86FF",
+          "foreground": "#0B0710",
+          "template": " \uf007 {{ .UserName }} "
+        },
+        {
+          "type": "path",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "background": "#16101B",
+          "foreground": "#F5EAF5",
+          "options": {
+            "style": "folder",
+            "folder_separator_icon": "/",
+            "home_icon": "~",
+            "folder_icon": "..",
+            "max_depth": 3
+          },
+          "template": " \ueb06 {{ .Path }} "
+        },
+        {
+          "type": "git",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "background": "#FF6FB5",
+          "foreground": "#0B0710",
+          "options": {
+            "branch_icon": "\ue0a0 ",
+            "fetch_status": true,
+            "fetch_stash_count": false,
+            "fetch_worktree_count": false
+          },
+          "template": " {{ .HEAD }}{{ if .Working.Changed }} \uf044{{ end }}{{ if .Staging.Changed }} \uf00c{{ end }} "
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "right",
+      "segments": [
+        {
+          "type": "time",
+          "style": "plain",
+          "foreground": "#4E3F55",
+          "options": {
+            "time_format": "15:04"
+          },
+          "template": "\uf017 {{ .CurrentDate | date .Format }} "
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "#FF6FB5",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#FF5C8A{{ end }}"
+          ],
+          "options": {
+            "always_enabled": true
+          },
+          "template": "\u276f"
+        }
+      ]
+    }
+  ]
+}

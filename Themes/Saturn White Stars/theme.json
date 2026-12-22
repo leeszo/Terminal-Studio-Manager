@@ -1,0 +1,38 @@
+{
+    "nome":  "Saturn White Stars",
+    "criado":  "2026-11-30",
+    "logo":  "starciflevementeazulescuro_logo_asciiart.txt",
+    "logoPaddingTop":  0,
+    "fundo":  "saturnwhithstars_back_levementeazulescuro (1).gif",
+    "imagemOpacidade":  0.42,
+    "opacidade":  85,
+    "icone":  null,
+    "esquema":  {
+                    "nome":  "Saturn White Stars",
+                    "background":  "#071522",
+                    "foreground":  "#F3F8FB",
+                    "cursorColor":  "#BFD9EA",
+                    "selectionBackground":  "#465866",
+                    "black":  "#16232F",
+                    "red":  "#DD7E81",
+                    "brightRed":  "#E5A6A8",
+                    "green":  "#7AE18E",
+                    "brightGreen":  "#A2E9B2",
+                    "yellow":  "#DDC981",
+                    "brightYellow":  "#E5D8A8",
+                    "blue":  "#7AA3E4",
+                    "brightBlue":  "#A2BFEC",
+                    "purple":  "#C07EE4",
+                    "brightPurple":  "#D1A6EC",
+                    "cyan":  "#7AD5E4",
+                    "brightCyan":  "#A2E1EC",
+                    "white":  "#F3F8FB",
+                    "brightWhite":  "#F4F9FB",
+                    "brightBlack":  "#434D57"
+                },
+    "omp":  "saturn-white-stars.omp.json",
+    "logoCores":  [
+                      "#BFD9EA",
+                      "#8FA8C8"
+                  ]
+}

@@ -1,0 +1,38 @@
+{
+    "nome":  "Angel",
+    "criado":  "2026-11-30",
+    "logo":  "Wings_white_asciiart.txt",
+    "logoPaddingTop":  0,
+    "fundo":  "kawaii_back_white.gif",
+    "imagemOpacidade":  0.22,
+    "opacidade":  85,
+    "icone":  null,
+    "esquema":  {
+                    "nome":  "Angel",
+                    "background":  "#E4E4EA",
+                    "foreground":  "#22222C",
+                    "cursorColor":  "#8A93C4",
+                    "selectionBackground":  "#CBCDDF",
+                    "black":  "#18181F",
+                    "red":  "#A6454D",
+                    "brightRed":  "#853B43",
+                    "green":  "#43A759",
+                    "brightGreen":  "#39864D",
+                    "yellow":  "#A68E4D",
+                    "brightYellow":  "#857343",
+                    "blue":  "#4369AF",
+                    "brightBlue":  "#39578E",
+                    "purple":  "#8845AF",
+                    "brightPurple":  "#6E3B8E",
+                    "cyan":  "#439AAF",
+                    "brightCyan":  "#397C8E",
+                    "white":  "#22222C",
+                    "brightWhite":  "#000000",
+                    "brightBlack":  "#8A8A96"
+                },
+    "omp":  "angel.omp.json",
+    "logoCores":  [
+                      "#8A93C4",
+                      "#C2A3CE"
+                  ]
+}

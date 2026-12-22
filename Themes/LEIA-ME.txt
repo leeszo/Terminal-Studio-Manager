@@ -1,0 +1,86 @@
+THEMES
+======
+
+Cada tema e uma PASTA aqui dentro:
+  Themes\<nome>\theme.json   -> definicao
+  Themes\<nome>\Aplicar.cmd  -> duplo-clique aplica
+
+O tema ativo fica em active.txt.
+
+CAMPOS DO theme.json
+--------------------
+  nome              nome bonito
+  esquema           paleta completa (background, foreground, cursor, 16 cores)
+  logo              imagem/GIF do logo (nome do arquivo = dentro da pasta)
+  logoPaddingTop    quantas linhas descer o logo
+  fundo             imagem/GIF de fundo (nome do arquivo = dentro da pasta)
+  imagemOpacidade   opacidade do fundo (0 a 1)
+  fundoAlinhamento  center | top | bottom | left | right | ...
+  fundoModo         uniformToFill | fill | fit | none
+  opacidade         opacidade da janela em %
+  omp               arquivo em posh\ (prompt oh-my-posh)
+  icone             imagem da aba do PowerShell (null = padrao)
+
+ASSETS
+------
+  Cada tema carrega os proprios arquivos dentro da pasta dele
+  (Themes\<tema>\). Os GIFs grandes ficam fora do Git; use os seus
+  arquivos em Themes\<tema>\ ou a copia em Themes\CreateNewsThems\.
+  A logo de cada tema e a ascii art da pasta, colorida com a paleta
+  do fundo (um tom puxado do background + um toque do acento).
+  A versao colorida e gerada em logos\logo-<slug>.txt ao aplicar.
+  Se o campo estiver vazio ou null, mantem o que ja esta aplicado.
+
+GIF
+---
+  Fundo: o tema aplica o GIF/imagem nos dois (WT e WezTerm).
+  No WT o gif com varios frames anima; se a digitacao engasgar,
+  prefira um gif de 1 frame (ou use ffbgimg none).
+  Logo:  o WT (sixel) mostra 1 frame; o WezTerm (kitty) anima.
+  Checar frames de um gif: abrir no navegador ou usar ffframe p/ testar.
+
+USAR
+----
+  Clique em <tema>\Aplicar.cmd
+  ou: tema            (menu)
+      tema drac       (aplica Dracula)
+      tema 4          (pelo numero)
+
+PROMPT (OH MY POSH)
+-------------------
+  posh\<slug>.omp.json  -> layout de 3 linhas (os/shell/sessao/git em
+  cima, caminho no meio, ❯ embaixo, hora na direita), cores da paleta
+  O profile carrega o omp do tema ativo em shell nova.
+  Quer outro? Troque o campo "omp" no theme.json.
+
+CRIAR TEMA NOVO
+---------------
+  tema salvar "Meu tema"   -> Themes\Meu tema\ (theme.json + Aplicar.cmd)
+
+AJUSTES
+-------
+  tema padding 2          desce o logo
+  tema icone C:\x.png     troca o icone da aba
+  tema icone none
+  fundo "muito em cima"? edite fundoAlinhamento ("bottom"/"top").
+
+PASTAS
+------
+  posh\      configs do oh-my-posh
+  prompts\   prompt antigo (fallback se o omp faltar)
+  _orig\     estado original (Restaurar original.cmd)
+  _backup\   snapshot automatico antes de cada aplicacao
+
+
+BLOOM (rosa ASCII 3D)
+---------------------
+  Tema: Themes\Bloom  (duplo-clique em Aplicar.cmd)
+
+  fundo : bloom-clean.gif -> rosa ASCII animada, limpa (sem texto/glitch),
+          1920x1080, a direita e um pouco abaixo do centro, opacidade 1.
+          Gerada de edwardjones7/ascii-art (MIT) por
+          ascii-art\bloom\render_bg.py --gif.
+  logo  : nenhum. O tema tem "fastfetch": false no theme.json, entao
+          o profile nao mostra o bloco de info nem a logo, e limpa o
+          banner do PowerShell no primeiro prompt.
+  Repo original (janela pygame): ascii-art\abrir.cmd bloom

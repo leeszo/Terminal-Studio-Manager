@@ -1,0 +1,39 @@
+{
+    "nome":  "Bloom",
+    "criado":  "2026-12-04",
+    "logo":  null,
+    "logoPaddingTop":  1,
+    "fundo":  "bloom-clean.gif",
+    "imagemOpacidade":  1.0,
+    "opacidade":  100,
+    "fastfetch":  false,
+    "icone":  null,
+    "esquema":  {
+                    "nome":  "Bloom",
+                    "background":  "#0B0710",
+                    "foreground":  "#F5EAF5",
+                    "cursorColor":  "#FF6FB5",
+                    "selectionBackground":  "#3A1731",
+                    "black":  "#16101B",
+                    "red":  "#FF5C8A",
+                    "brightRed":  "#FF92B1",
+                    "green":  "#74CE93",
+                    "brightGreen":  "#A2E3B8",
+                    "yellow":  "#E7C77E",
+                    "brightYellow":  "#F2DCA6",
+                    "blue":  "#8A86FF",
+                    "brightBlue":  "#B0ADFF",
+                    "purple":  "#C77DF0",
+                    "brightPurple":  "#DDA8F7",
+                    "cyan":  "#74D6D0",
+                    "brightCyan":  "#A4E8E3",
+                    "white":  "#F5EAF5",
+                    "brightWhite":  "#FFF7FC",
+                    "brightBlack":  "#4E3F55"
+                },
+    "logoCores":  [
+                      "#A2A1A4",
+                      "#CE5A94"
+                  ],
+    "omp":  "bloom.omp.json"
+}

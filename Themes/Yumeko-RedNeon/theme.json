@@ -1,0 +1,38 @@
+{
+    "nome":  "Yumeko-RedNeon",
+    "criado":  "2026-11-30",
+    "logo":  "Yumeko_asciiart_redneon.txt",
+    "logoPaddingTop":  0,
+    "fundo":  "Yumekoredneon_back.gif",
+    "imagemOpacidade":  0.42,
+    "opacidade":  85,
+    "icone":  null,
+    "esquema":  {
+                    "nome":  "Yumeko-RedNeon",
+                    "background":  "#120F17",
+                    "foreground":  "#FFD9E0",
+                    "cursorColor":  "#FF2D55",
+                    "selectionBackground":  "#63192C",
+                    "black":  "#201D25",
+                    "red":  "#E76369",
+                    "brightRed":  "#EF8A91",
+                    "green":  "#84C677",
+                    "brightGreen":  "#ACCD9A",
+                    "yellow":  "#E7AE69",
+                    "brightYellow":  "#EFBD91",
+                    "blue":  "#8488CC",
+                    "brightBlue":  "#ACA3D4",
+                    "purple":  "#CA63CC",
+                    "brightPurple":  "#DB8AD4",
+                    "cyan":  "#84B9CC",
+                    "brightCyan":  "#ACC5D4",
+                    "white":  "#FFD9E0",
+                    "brightWhite":  "#FFDEE4",
+                    "brightBlack":  "#4B494F"
+                },
+    "omp":  "yumeko-redneon.omp.json",
+    "logoCores":  [
+                      "#FF2D55",
+                      "#FF6B8A"
+                  ]
+}

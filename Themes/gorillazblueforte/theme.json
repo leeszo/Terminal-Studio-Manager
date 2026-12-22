@@ -1,0 +1,38 @@
+{
+    "nome":  "gorillazblueforte",
+    "criado":  "2026-11-30",
+    "logo":  "2297749fb150a08b2468b368b164163b.gif",
+    "logoPaddingTop":  0,
+    "fundo":  "63cfed4db45d70e83b262f2ee8c57ad9.gif",
+    "imagemOpacidade":  0.42,
+    "opacidade":  85,
+    "icone":  null,
+    "esquema":  {
+                    "nome":  "gorillazblueforte",
+                    "background":  "#071018",
+                    "foreground":  "#D9E8F8",
+                    "cursorColor":  "#2F7FD6",
+                    "selectionBackground":  "#153659",
+                    "black":  "#161E26",
+                    "red":  "#C6707E",
+                    "brightRed":  "#CE97A5",
+                    "green":  "#63D38B",
+                    "brightGreen":  "#8BDBAF",
+                    "yellow":  "#C6BB7E",
+                    "brightYellow":  "#CECAA5",
+                    "blue":  "#6395E1",
+                    "brightBlue":  "#8BB1E8",
+                    "purple":  "#A970E1",
+                    "brightPurple":  "#BA97E8",
+                    "cyan":  "#63C6E1",
+                    "brightCyan":  "#8BD2E8",
+                    "white":  "#D9E8F8",
+                    "brightWhite":  "#DEEBF9",
+                    "brightBlack":  "#43494F"
+                },
+    "omp":  "gorillazblueforte.omp.json",
+    "logoCores":  [
+                      "#2F7FD6",
+                      "#63C8F0"
+                  ]
+}

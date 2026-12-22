@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal Studio · Marin Kitagawa</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-ui="marin-kitagawa">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 18 9 5 9-5" opacity=".5"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="m7 9 3 3-3 3"/><path d="M12.5 15H17"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m13.5 4-3 16"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx=".5"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2V5Z"/><path d="M8 3v18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5-12-7.5Z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12" transform="translate(0 -6)"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 10v5"/><circle cx="12" cy="18" r=".6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 0-4H13a2 2 0 0 1 0-4h4a4 4 0 0 0 0-8 9 9 0 0 0-5-2Z"/><circle cx="8" cy="9" r="1"/><circle cx="8" cy="14" r="1"/><circle cx="12" cy="7" r="1"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-max" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15"/></symbol>
+  <symbol id="i-rest" viewBox="0 0 24 24"><rect x="4.5" y="8" width="11.5" height="11.5"/><path d="M8 5.5h11.5V17"/></symbol>
+</svg>
+
+<div class="bg" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon"><img src="icone-app.jpg" alt=""></div>
+    <div>
+      <div class="brand-name">Terminal Studio</div>
+      <div class="brand-sub">Marin Kitagawa v.1 · customizer</div>
+    </div>
+  </div>
+
+  <nav class="mainnav" aria-label="Seções">
+    <button class="nav-item active" data-view="inicio"><svg><use href="#i-home"/></svg> Início</button>
+    <button class="nav-item" data-view="temas"><svg><use href="#i-layers"/></svg> Meus temas <span class="badge" id="badge-temas">0</span></button>
+    <button class="nav-item" data-view="layouts"><svg><use href="#i-code"/></svg> Layouts <span class="badge" id="badge-layouts">0</span></button>
+    <button class="nav-item" data-view="posh"><svg><use href="#i-sparkles"/></svg> Outros temas</button>
+    <a class="nav-item" href="/conversor.html"><svg><use href="#i-image"/></svg> ASCII Lab</a>
+    <button class="nav-item" data-view="aparencia"><svg><use href="#i-sliders"/></svg> Aparência</button>
+    <button class="nav-item" data-view="backup"><svg><use href="#i-archive"/></svg> Backup <span class="badge" id="badge-backups">0</span></button>
+    <button class="nav-item" data-view="tutorial"><svg><use href="#i-book"/></svg> Tutorial</button>
+  </nav>
+
+  <div class="topbar-right">
+    <button class="icon-btn" id="btn-tema-app" title="Tema desta interface" aria-label="Tema da interface"><svg><use href="#i-palette"/></svg></button>
+    <span class="pill" id="pill-ativo">carregando</span>
+    <button class="icon-btn" data-action="refresh" title="Atualizar dados" aria-label="Atualizar"><svg><use href="#i-refresh"/></svg></button>
+    <div class="win-ctrl" role="group" aria-label="Janela">
+      <button class="win-btn" data-win="minimizar" title="Minimizar" aria-label="Minimizar"><svg><use href="#i-min"/></svg></button>
+      <button class="win-btn" data-win="maximizar" title="Maximizar" aria-label="Maximizar"><svg><use href="#i-max"/></svg></button>
+      <button class="win-btn fechar" data-win="fechar" title="Fechar" aria-label="Fechar"><svg><use href="#i-x"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="content">
+
+  <!-- ================= INÍCIO ================= -->
+  <section class="view active" id="view-inicio">
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">marin kitagawa v.1 · terminal studio</div>
+        <h1>Seu terminal, <span class="grad">do seu jeito</span>.</h1>
+        <p class="lead">Temas completos com paleta, fundo, arte ASCII e prompt Oh My Posh aplicados de uma vez. Ajuste cores, fonte e janela do Windows Terminal, reverta qualquer mudança e converta imagens em ASCII — tudo em um lugar só.</p>
+        <div class="hero-actions">
+          <button class="btn" data-view="temas"><svg><use href="#i-layers"/></svg> Meus temas</button>
+          <button class="ghost" data-view="aparencia"><svg><use href="#i-sliders"/></svg> Personalizar</button>
+          <a class="ghost" href="/conversor.html"><svg><use href="#i-image"/></svg> ASCII Lab</a>
+        </div>
+        <div class="hero-tags">
+          <span class="pill ok">tema do app: Marin Kitagawa v.1</span>
+          <span class="pill">CSS padrão do VThemes: fundo + acento</span>
+          <span class="pill">processamento local</span>
+        </div>
+      </div>
+      <div class="hero-preview" id="inicio-preview">
+        <div class="empty">carregando tema ativo...</div>
+      </div>
+    </div>
+
+    <div class="grid cols-4" id="cards-resumo"></div>
+
+    <div class="section-head">
+      <h2>Acesso rápido</h2>
+      <span class="mini">As funções do app ficam espalhadas por aqui — sem depender de menu lateral.</span>
+    </div>
+    <div class="quick-grid">
+      <button class="quick-tile" data-view="temas">
+        <span class="qt-icon"><svg><use href="#i-layers"/></svg></span>
+        <span class="qt-txt"><b>Meus temas</b><span>Aplique, edite ou crie temas com fundo, logo ASCII e prompt.</span></span>
+        <svg class="qt-arrow"><use href="#i-arrow"/></svg>
+      </button>
+      <button class="quick-tile" data-view="aparencia">
+        <span class="qt-icon"><svg><use href="#i-image"/></svg></span>
+        <span class="qt-txt"><b>Fundo &amp; logo</b><span>Troque a imagem de fundo, a arte ASCII, a opacidade e o alinhamento.</span></span>
+        <svg class="qt-arrow"><use href="#i-arrow"/></svg>
+      </button>
+      <button class="quick-tile" data-view="layouts">
+        <span class="qt-icon"><svg><use href="#i-code"/></svg></span>
+        <span class="qt-txt"><b>Layouts de prompt</b><span>16 modelos prontos e editor de elementos do prompt.</span></span>
+        <svg class="qt-arrow"><use href="#i-arrow"/></svg>
+      </button>
+      <button class="quick-tile" data-view="posh">
+        <span class="qt-icon"><svg><use href="#i-sparkles"/></svg></span>
+        <span class="qt-txt"><b>Outros temas</b><span>Importe prompts do catálogo Oh My Posh para os seus temas.</span></span>
+        <svg class="qt-arrow"><use href="#i-arrow"/></svg>
+      </button>
+      <a class="quick-tile" href="/conversor.html">
+        <span class="qt-icon"><svg><use href="#i-image"/></svg></span>
+        <span class="qt-txt"><b>ASCII Lab</b><span>Converta imagens e GIFs animados em arte ASCII.</span></span>
+        <svg class="qt-arrow"><use href="#i-arrow"/></svg>
+      </a>
+      <button class="quick-tile" data-view="aparencia">
+        <span class="qt-icon"><svg><use href="#i-terminal"/></svg></span>
+        <span class="qt-txt"><b>Cores &amp; terminal</b><span>Paleta ANSI, fonte, cursor, padding e abas do Windows Terminal.</span></span>
+        <svg class="qt-arrow"><use href="#i-arrow"/></svg>
+      </button>
+      <button class="quick-tile" data-view="backup">
+        <span class="qt-icon"><svg><use href="#i-archive"/></svg></span>
+        <span class="qt-txt"><b>Backup &amp; reversão</b><span>Reverta Windows Terminal, WezTerm e perfil em um clique.</span></span>
+        <svg class="qt-arrow"><use href="#i-arrow"/></svg>
+      </button>
+      <button class="quick-tile" data-view="tutorial">
+        <span class="qt-icon"><svg><use href="#i-book"/></svg></span>
+        <span class="qt-txt"><b>Tutorial</b><span>Passo a passo, comandos e estrutura do projeto.</span></span>
+        <svg class="qt-arrow"><use href="#i-arrow"/></svg>
+      </button>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="panel">
+        <div class="panel-title"><span class="tick"></span> Caminhos do sistema</div>
+        <div id="lista-caminhos" class="stack"></div>
+        <div class="row gap wrap" style="margin-top:14px">
+          <button class="btn small" data-action="fix-paths"><svg><use href="#i-bolt"/></svg> Consertar caminhos</button>
+          <span class="mini" style="margin:0">Reaponta perfil, PATH, Windows Terminal e WezTerm para a pasta atual do projeto.</span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><span class="tick"></span> Atividade</div>
+        <div id="log" class="log"><div class="log-line dim">Nada feito ainda nesta sessão.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MEUS TEMAS ================= -->
+  <section class="view" id="view-temas">
+    <header class="head">
+      <div class="eyebrow">meus temas</div>
+      <h1>Minha <span class="grad">coleção</span></h1>
+      <p class="lead">Seus temas já montados: prompt do Oh My Posh, arte ASCII no lugar da logo e imagem de fundo no lugar do fundo. Ao aplicar, os três vão juntos para o terminal.</p>
+    </header>
+
+    <div class="panel toolbar">
+      <div class="search"><svg><use href="#i-search"/></svg><input id="busca-temas" placeholder="buscar tema..." autocomplete="off"></div>
+      <div class="chips" id="filtros-temas">
+        <button class="chip ativo" data-filter="todos">Todos</button>
+        <button class="chip" data-filter="completos">Completos</button>
+        <button class="chip" data-filter="fundo">Com fundo</button>
+        <button class="chip" data-filter="logo">Com ASCII</button>
+        <button class="chip" data-filter="omp">Com prompt</button>
+      </div>
+      <button class="btn small" data-action="toggle-criar"><svg><use href="#i-plus"/></svg> Criar tema</button>
+    </div>
+
+    <div class="panel" id="painel-criar" hidden>
+      <div class="panel-title"><span class="tick"></span> Criar tema</div>
+      <div class="grid cols-3" style="gap:0 14px">
+        <label class="field"><span>Nome do tema</span><input id="cr-nome" placeholder="Meu tema"></label>
+        <label class="field"><span>Fundo (gera as cores)</span><select id="cr-fundo"></select></label>
+        <label class="field"><span>Logo / ASCII art</span><select id="cr-logo"></select></label>
+        <label class="field"><span>Layout do prompt</span><select id="cr-layout"></select></label>
+      </div>
+      <div class="row gap wrap">
+        <button class="btn" data-action="criar"><svg><use href="#i-bolt"/></svg> Criar tema</button>
+        <button class="ghost" data-action="criar-aplicar"><svg><use href="#i-play"/></svg> Criar e aplicar</button>
+        <span class="mini" style="margin:0">A paleta sai da média de cores da imagem escolhida. A imagem também vira o fundo do tema.</span>
+      </div>
+      <div id="cr-sugestoes" class="stack" style="margin-top:14px"></div>
+    </div>
+
+    <div class="grid cols-3" id="grade-temas"></div>
+  </section>
+
+  <!-- ================= LAYOUTS ================= -->
+  <section class="view" id="view-layouts">
+    <header class="head">
+      <div class="eyebrow">layouts</div>
+      <h1>Layouts de <span class="grad">prompt</span></h1>
+      <p class="lead">Modelos do Oh My Posh prontos e testados. O layout usa as cores do tema escolhido e vira um <code>.omp.json</code> novo em <code>Themes\posh\</code>; nada é sobrescrito até você escolher outro.</p>
+    </header>
+
+    <div class="panel toolbar">
+      <label class="field grow" style="margin:0;min-width:240px">
+        <span>Aplicar no tema</span>
+        <select id="lay-tema"></select>
+      </label>
+      <div class="chips" id="filtros-layouts">
+        <button class="chip ativo" data-ltag="todos">Todos</button>
+        <button class="chip" data-ltag="minimal">Minimal</button>
+        <button class="chip" data-ltag="powerline">Powerline</button>
+        <button class="chip" data-ltag="caixa">Caixa</button>
+        <button class="chip" data-ltag="colorido">Colorido</button>
+        <button class="chip" data-ltag="info">Info</button>
+        <button class="chip" data-ltag="neon">Neon</button>
+        <button class="chip" data-ltag="retro">Retrô</button>
+        <button class="chip" data-ltag="hacker">Hacker</button>
+      </div>
+    </div>
+
+    <div class="layout-grid" id="grade-layouts"></div>
+
+    <div class="panel">
+      <div class="panel-title"><span class="tick"></span> Editor de prompt <span class="mini" id="editor-info" style="margin:0;text-transform:none;letter-spacing:0"></span></div>
+      <div class="row gap wrap between">
+        <span class="mini" style="margin:0">Desmarque o que não quer, mude a cor de cada parte e salve. O original fica guardado em <code>.bak</code>.</span>
+        <div class="row gap wrap">
+          <button class="ghost small" data-action="omp-abrir"><svg><use href="#i-download"/></svg> Carregar</button>
+          <button class="ghost small" data-action="omp-restaurar"><svg><use href="#i-undo"/></svg> Restaurar original</button>
+          <button class="ghost small" data-action="omp-salvar">Salvar prompt</button>
+          <button class="btn small" data-action="omp-aplicar"><svg><use href="#i-play"/></svg> Salvar e aplicar</button>
+        </div>
+      </div>
+      <div id="editor-omp" class="stack" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- ================= OUTROS TEMAS (OH MY POSH) ================= -->
+  <section class="view" id="view-posh">
+    <header class="head">
+      <div class="eyebrow">outros temas</div>
+      <h1>Catálogo <span class="grad">Oh My Posh</span></h1>
+      <p class="lead">Explore os prompts oficiais da comunidade e importe o que gostar. Cada importação cria um tema novo em <b>Meus temas</b>, com paleta tirada das cores do próprio prompt — nada existente é sobrescrito.</p>
+    </header>
+
+    <div class="panel toolbar">
+      <div class="search"><svg><use href="#i-search"/></svg><input id="busca-posh" placeholder="buscar prompt do Oh My Posh..." autocomplete="off"></div>
+      <span class="pill" id="posh-contagem">carregando catálogo</span>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><span class="tick"></span> Catálogo oficial</div>
+      <div id="grade-posh" class="posh-grid"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><span class="tick"></span> Já no projeto</div>
+      <div id="posh-locais" class="chips"></div>
+    </div>
+  </section>
+
+  <!-- ================= APARÊNCIA ================= -->
+  <section class="view" id="view-aparencia">
+    <header class="head">
+      <div class="eyebrow">aparência</div>
+      <h1>Editar <span class="grad">um tema</span></h1>
+      <p class="lead">Ajuste fundo, logo ASCII, prompt, cores e as configurações do Windows Terminal. <b>Salvar</b> grava no <code>theme.json</code>; <b>Salvar e aplicar</b> já coloca no terminal com fundo e logo juntos.</p>
+    </header>
+
+    <div class="panel toolbar">
+      <label class="field grow" style="margin:0;min-width:240px">
+        <span>Tema em edição</span>
+        <select id="ap-tema"></select>
+      </label>
+      <div class="row gap wrap">
+        <button class="ghost" data-action="ap-salvar"><svg><use href="#i-check"/></svg> Salvar</button>
+        <button class="btn" data-action="ap-aplicar"><svg><use href="#i-play"/></svg> Salvar e aplicar</button>
+      </div>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="panel">
+        <div class="panel-title"><span class="tick"></span> Fundo</div>
+        <label class="field"><span>Imagem de fundo</span><select id="ap-fundo"></select></label>
+        <label class="field"><span>Opacidade da imagem <b id="ap-img-op-val">0.45</b></span><input type="range" id="ap-img-op" min="0" max="1" step="0.05"></label>
+        <label class="field"><span>Opacidade da janela <b id="ap-op-val">90%</b></span><input type="range" id="ap-op" min="30" max="100" step="1"></label>
+        <div class="row gap wrap">
+          <label class="field grow"><span>Alinhamento</span>
+            <select id="ap-align">
+              <option value="center">Centro</option><option value="left">Esquerda</option><option value="right">Direita</option>
+              <option value="top">Topo</option><option value="bottom">Base</option>
+              <option value="topLeft">Topo esquerda</option><option value="topRight">Topo direita</option>
+              <option value="bottomLeft">Base esquerda</option><option value="bottomRight">Base direita</option>
+            </select>
+          </label>
+          <label class="field grow"><span>Encaixe</span>
+            <select id="ap-stretch"><option value="uniformToFill">Preencher (corta)</option><option value="uniform">Caber inteiro</option><option value="fill">Esticar</option><option value="none">Tamanho real</option></select>
+          </label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span class="tick"></span> Logo e prompt</div>
+        <label class="field"><span>ASCII art / logo</span><select id="ap-logo"></select></label>
+        <label class="field"><span>Deslocar logo para baixo <b id="ap-pad-val">0</b></span><input type="range" id="ap-pad" min="0" max="10" step="1"></label>
+        <label class="field"><span>Prompt (Oh My Posh)</span><select id="ap-omp"></select></label>
+        <label class="switch"><input type="checkbox" id="ap-fastfetch"><span class="track"></span><span>Mostrar fastfetch (info do PC ao abrir)</span></label>
+        <div class="mini">A logo em <code>.txt</code> é colorida automaticamente com as cores do tema ao aplicar.</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span class="tick"></span> Cores do esquema</div>
+        <div class="cores-grid" id="ap-cores"></div>
+        <div class="mini">Fundo, texto, cursor, seleção e as 16 cores ANSI vão para o Windows Terminal e o WezTerm.</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span class="tick"></span> Prévia</div>
+        <div class="preview" id="ap-preview">
+          <img class="prev-bg" id="prev-bg" alt="" hidden>
+          <pre class="prev-logo" id="prev-logo" hidden></pre>
+          <div class="prev-content">
+            <div class="prev-path" id="prev-path">~</div>
+            <div class="prev-prompt" id="prev-prompt">❯</div>
+            <div class="prev-line" id="prev-line"></div>
+          </div>
+        </div>
+        <div class="mini">A prévia usa o fundo, a logo e as cores que você está editando agora.</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><span class="tick"></span> Terminal (Windows Terminal)</div>
+      <div class="subhead">Tipografia</div>
+      <div class="grid cols-3" style="gap:0 14px">
+        <label class="field"><span>Fonte</span><input id="wt-face" list="wt-fontes" placeholder="CaskaydiaCove NFM"></label>
+        <label class="field"><span>Tamanho <b id="wt-size-val">14</b></span><input type="range" id="wt-size" min="8" max="28" step="1"></label>
+        <label class="field"><span>Antialiasing</span>
+          <select id="wt-antialias"><option value="grayscale">grayscale</option><option value="cleartype">cleartype</option><option value="aliased">aliased</option></select>
+        </label>
+        <label class="field"><span>Texto intenso</span>
+          <select id="wt-intense"><option value="all">all</option><option value="bright">bright</option><option value="none">none</option></select>
+        </label>
+        <label class="field"><span>Forma do cursor</span>
+          <select id="wt-cursor">
+            <option value="bar">barra</option><option value="block">bloco</option><option value="underscore">sublinhado</option>
+            <option value="doubleUnderscore">sublinhado duplo</option><option value="vintage">vintage</option><option value="filledBox">caixa cheia</option><option value="emptyBox">caixa vazia</option>
+          </select>
+        </label>
+      </div>
+      <div class="subhead">Janela e abas</div>
+      <div class="grid cols-3" style="gap:0 14px">
+        <label class="field"><span>Padding <b id="wt-pad-val">10</b></span><input type="range" id="wt-pad" min="0" max="40" step="1"></label>
+        <label class="field"><span>Barra de rolagem</span>
+          <select id="wt-scroll"><option value="hidden">escondida</option><option value="visible">visível</option></select>
+        </label>
+        <label class="field"><span>Opacidade da janela <b id="wt-op-val">100</b>%</span><input type="range" id="wt-op" min="30" max="100" step="1"></label>
+        <label class="field"><span>Título da aba</span><input id="wt-tabtitle" placeholder="vazio = padrão"></label>
+      </div>
+      <div class="row gap wrap" style="margin-top:4px">
+        <label class="switch"><input type="checkbox" id="wt-acrylic"><span class="track"></span><span>Efeito acrílico</span></label>
+        <label class="switch"><input type="checkbox" id="wt-tabs-title"><span class="track"></span><span>Abas no título da janela</span></label>
+        <label class="switch"><input type="checkbox" id="wt-always-tabs"><span class="track"></span><span>Sempre mostrar abas</span></label>
+      </div>
+      <datalist id="wt-fontes">
+        <option value="CaskaydiaCove NFM"></option>
+        <option value="CaskaydiaCove Nerd Font"></option>
+        <option value="Cascadia Code"></option>
+        <option value="Cascadia Mono"></option>
+        <option value="Consolas"></option>
+        <option value="JetBrainsMono Nerd Font"></option>
+        <option value="FiraCode Nerd Font"></option>
+        <option value="Hack Nerd Font"></option>
+        <option value="MesloLGS NF"></option>
+      </datalist>
+      <div class="row gap wrap" style="margin-top:10px">
+        <button class="btn" data-action="wt-aplicar"><svg><use href="#i-play"/></svg> Aplicar no terminal</button>
+        <span class="mini" style="margin:0">Vale para abas novas. O JSON é validado antes de gravar.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BACKUP ================= -->
+  <section class="view" id="view-backup">
+    <header class="head">
+      <div class="eyebrow">backup e reversão</div>
+      <h1>Voltar atrás <span class="grad">sem drama</span></h1>
+      <p class="lead">Cada aplicação salva um snapshot antes de mexer. Reverta o Windows Terminal, o WezTerm e (se quiser) o perfil do PowerShell.</p>
+    </header>
+    <div class="panel">
+      <div class="row gap wrap between">
+        <div class="panel-title" style="margin:0"><span class="tick"></span> Snapshots</div>
+        <button class="ghost danger" data-action="restore-orig"><svg><use href="#i-reset"/></svg> Restaurar original (_orig)</button>
+      </div>
+      <div id="lista-backups" class="stack" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- ================= TUTORIAL ================= -->
+  <section class="view" id="view-tutorial">
+    <header class="head">
+      <div class="eyebrow">tutorial</div>
+      <h1>Em <span class="grad">3 minutos</span></h1>
+      <p class="lead">Guia rápido do app e dos comandos que continuam funcionando no terminal.</p>
+    </header>
+
+    <div class="grid cols-2">
+      <div class="panel">
+        <div class="panel-title"><span class="tick"></span> Passo a passo</div>
+        <ol class="steps">
+          <li><b>Abra o app:</b> atalho <b>Terminal Studio</b> ou <code>Iniciar.cmd</code>.</li>
+          <li><b>Escolha um tema</b> em Meus temas e clique em Aplicar. Paleta, fundo, logo ASCII e prompt vão juntos.</li>
+          <li><b>Quer outro prompt?</b> Em Outros temas, importe do catálogo Oh My Posh. Em Layouts, aplique um modelo pronto.</li>
+          <li><b>Ajuste detalhes</b> em Aparência: fundo, logo, opacidade, cores, prompt e Windows Terminal.</li>
+          <li><b>Não gostou?</b> Em Backup, escolha o snapshot anterior e reverta.</li>
+        </ol>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span class="tick"></span> Comandos no terminal</div>
+        <pre class="code"><code>tema                  menu de temas
+tema listar           lista todos
+tema bloom            aplica por nome
+tema 2                aplica pelo numero
+tema ativo            mostra o que esta ativo
+tema padding 2        desce o logo
+tema fundo-pos bottom posicao do fundo
+tema icone C:\x.png   icone da aba
+tema restaurar        volta ao _orig</code></pre>
+        <div class="mini">Abra uma aba nova depois de aplicar: o terminal relê a configuração ao abrir.</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span class="tick"></span> Onde fica o quê</div>
+        <pre class="code"><code>Terminal Windows\
+|- app\            este app
+|- bin\            ff e tema
+|- Themes\         um tema por pasta
+|  |- posh\        prompts .omp.json
+|  |- _backup\     snapshots
+|  |- _orig\       estado original
+|- logos\          ascii / imagens
+|- backgrounds\    fundo atual</code></pre>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span class="tick"></span> Dicas</div>
+        <ul class="steps">
+          <li>GIF de <b>fundo</b> anima no Windows Terminal; GIF de <b>logo</b> fica em 1 quadro (o WezTerm anima os dois).</li>
+          <li>Fundos e logos grandes entram por hardlink: não duplica espaço em disco.</li>
+          <li>Se mover a pasta do projeto, use <b>Consertar caminhos</b> na tela Início.</li>
+          <li>Todo tema importado nasce numa pasta nova; nada é sobrescrito.</li>
+          <li>O <b>ASCII Lab</b> converte imagens e GIFs em arte ASCII direto no navegador interno.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast" role="status"></div>
+
+<aside id="drawer-tema" class="drawer" hidden>
+  <div class="drawer-head">
+    <div class="panel-title" style="margin:0"><span class="tick"></span> Tema do app</div>
+    <button class="icon-btn" data-action="drawer-fechar" aria-label="Fechar"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <div class="mini" style="margin:0 0 10px">Clique num tema para mudar as cores desta interface. O padrão é o <b>Marin Kitagawa v.1</b>: wallpaper e acento do CSS original do VThemes (238,237,154). Vale só para este app, não para o terminal.</div>
+    <div class="chips" id="lista-ui-temas"></div>
+    <div id="ui-custom" class="stack" hidden style="margin-top:16px">
+      <div class="mini" style="margin:0">Cores personalizadas</div>
+      <label class="cor-item">destaque <input type="color" id="ui-c1"></label>
+      <label class="cor-item">fundo <input type="color" id="ui-c2"></label>
+      <label class="cor-item">texto <input type="color" id="ui-c3"></label>
+    </div>
+  </div>
+</aside>
+
+<div id="modal" class="modal-back" hidden>
+  <div class="modal">
+    <div class="modal-title" id="modal-title">Confirmar</div>
+    <p id="modal-text" class="lead" style="margin:12px 0 20px"></p>
+    <div class="row gap" style="justify-content:flex-end">
+      <button class="ghost" data-action="modal-cancel">Cancelar</button>
+      <button class="btn danger-btn" id="modal-ok" data-action="modal-ok">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<script src="omp-list.js"></script>
+<script src="layouts.js"></script>
+<script src="janela.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

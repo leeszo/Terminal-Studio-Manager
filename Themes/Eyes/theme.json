@@ -1,0 +1,38 @@
+{
+    "nome":  "Eyes",
+    "criado":  "2026-11-30",
+    "logo":  "Eyescuteblack_back_asciiart.txt",
+    "logoPaddingTop":  0,
+    "fundo":  "Eyes_back_black.gif",
+    "imagemOpacidade":  0.42,
+    "opacidade":  85,
+    "icone":  null,
+    "esquema":  {
+                    "nome":  "Eyes",
+                    "background":  "#050507",
+                    "foreground":  "#F8F8FA",
+                    "cursorColor":  "#D8DAE5",
+                    "selectionBackground":  "#4D4D52",
+                    "black":  "#141416",
+                    "red":  "#E17E80",
+                    "brightRed":  "#E9A6A8",
+                    "green":  "#7EE28E",
+                    "brightGreen":  "#A6E9B1",
+                    "yellow":  "#E1C980",
+                    "brightYellow":  "#E9D8A8",
+                    "blue":  "#7EA3E3",
+                    "brightBlue":  "#A6BFEB",
+                    "purple":  "#C47EE3",
+                    "brightPurple":  "#D5A6EB",
+                    "cyan":  "#7ED5E3",
+                    "brightCyan":  "#A6E1EB",
+                    "white":  "#F8F8FA",
+                    "brightWhite":  "#F9F9FB",
+                    "brightBlack":  "#414143"
+                },
+    "omp":  "eyes.omp.json",
+    "logoCores":  [
+                      "#D8DAE5",
+                      "#8A90AE"
+                  ]
+}
