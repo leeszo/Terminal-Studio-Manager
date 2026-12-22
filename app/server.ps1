@@ -188,7 +188,7 @@ function Get-PathStatus {
             if ($jwt.profiles -and $jwt.profiles.defaults -and $jwt.profiles.defaults.backgroundImage) {
                 $wtBg = [string]$jwt.profiles.defaults.backgroundImage
                 if ($wtBg.StartsWith((Join-Path $root 'backgrounds'), [StringComparison]::OrdinalIgnoreCase)) { $wtOk = $true }
-                elseif ($wtBg -match '(?i)\\Terminal( Windows|-Studio)\\backgrounds\\') { $wtOk = $false }
+                elseif ($wtBg -match '(?i)\\Terminal( Windows|-Studio(-Manager)?)\\backgrounds\\') { $wtOk = $false }
             }
         }
     } catch { }
@@ -201,11 +201,11 @@ function Get-PathStatus {
             $esperado = '/' + ($relPath -replace '\\', '/') + '/backgrounds'
             $atual = $m.Groups[1].Value
             if ($atual.TrimEnd('/') -ieq $esperado.TrimEnd('/')) { $wezOk = $true }
-            elseif ($atual -match '(?i)Terminal( Windows|-Studio)/backgrounds') { $wezOk = $false }
+            elseif ($atual -match '(?i)Terminal( Windows|-Studio(-Manager)?)/backgrounds') { $wezOk = $false }
         }
     }
 
-    $binAtual = (($userPath -split ';') | Where-Object { $_ -and ($_ -ieq (Join-Path $root 'bin') -or $_ -match '(?i)\\Terminal( Windows|-Studio)\\bin$') } | Select-Object -First 1)
+    $binAtual = (($userPath -split ';') | Where-Object { $_ -and ($_ -ieq (Join-Path $root 'bin') -or $_ -match '(?i)\\Terminal( Windows|-Studio(-Manager)?)\\bin$') } | Select-Object -First 1)
 
     [pscustomobject]@{
         raiz     = $root
@@ -548,17 +548,17 @@ function Invoke-FixPaths {
         $t = Read-Text $profilePath
         $antes = $t
         # 1) caminho absoluto entre aspas (ex.: 'C:\Users\...\Terminal Windows\Themes')
-        $t = [regex]::Replace($t, "'[A-Za-z]:\\[^'\r\n]*(?:Terminal Windows|Terminal-Studio)(?:\\Themes)?'", {
+        $t = [regex]::Replace($t, "'[A-Za-z]:\\[^'\r\n]*(?:Terminal Windows|Terminal-Studio(?:-Manager)?)(?:\\Themes)?'", {
             param($m)
             if ($m.Value -match '(?i)\\Themes''$') { "'$rootThemes'" } else { "'$root'" }
         })
         # 2) caminho relativo entre aspas (ex.: 'Documents\Projeto Padrão\Terminal-Studio')
-        $t = [regex]::Replace($t, "'[^':\r\n]*(?:Terminal Windows|Terminal-Studio)(?:\\Themes)?'", {
+        $t = [regex]::Replace($t, "'[^':\r\n]*(?:Terminal Windows|Terminal-Studio(?:-Manager)?)(?:\\Themes)?'", {
             param($m)
             if ($m.Value -match '(?i)\\Themes''$') { "'$relThemes'" } else { "'$rel'" }
         })
         # 3) caminho absoluto sem aspas
-        $abs = [regex]::Escape($env:USERPROFILE) + '[^''"\r\n]*(?:Terminal Windows|Terminal-Studio)(?:\\Themes)?'
+        $abs = [regex]::Escape($env:USERPROFILE) + '[^''"\r\n]*(?:Terminal Windows|Terminal-Studio(?:-Manager)?)(?:\\Themes)?'
         $t = [regex]::Replace($t, $abs, {
             param($m)
             if ($m.Value -match '(?i)\\Themes$') { $rootThemes } else { $root }
@@ -573,7 +573,7 @@ function Invoke-FixPaths {
     $novos = @()
     $binNovo = Join-Path $root 'bin'
     foreach ($s in $segs) {
-        if ($s -and $s -ne $binNovo -and $s -match '(?i)\\Terminal( Windows|-Studio)\\bin$') { $novos += $binNovo; $mudouPath = $true }
+        if ($s -and $s -ne $binNovo -and $s -match '(?i)\\Terminal( Windows|-Studio(-Manager)?)\\bin$') { $novos += $binNovo; $mudouPath = $true }
         elseif ($s) { $novos += $s }
     }
     if ($mudouPath) {
@@ -589,7 +589,7 @@ function Invoke-FixPaths {
         if ($m.Success) {
             $atual = $m.Groups[2].Value.Replace('\\', '\')
             $baseBg = Join-Path $root 'backgrounds'
-            if (-not $atual.StartsWith($baseBg, [StringComparison]::OrdinalIgnoreCase) -and $atual -match '(?i)\\Terminal( Windows|-Studio)\\backgrounds\\') {
+            if (-not $atual.StartsWith($baseBg, [StringComparison]::OrdinalIgnoreCase) -and $atual -match '(?i)\\Terminal( Windows|-Studio(-Manager)?)\\backgrounds\\') {
                 $arq = Split-Path $atual -Leaf
                 if (-not $arq) { $arq = 'background.gif' }
                 $novoEsc = ($baseBg + '\' + $arq).Replace('\', '\\')
@@ -607,7 +607,7 @@ function Invoke-FixPaths {
         if ($m.Success) {
             $novo = '/' + ($rel -replace '\\', '/') + '/backgrounds'
             $atual = $m.Groups[2].Value
-            if ($atual.TrimEnd('/') -ine $novo.TrimEnd('/') -and $atual -match '(?i)Terminal( Windows|-Studio)/backgrounds') {
+            if ($atual.TrimEnd('/') -ine $novo.TrimEnd('/') -and $atual -match '(?i)Terminal( Windows|-Studio(-Manager)?)/backgrounds') {
                 $wez2 = $wez.Substring(0, $m.Index) + $m.Groups[1].Value + $novo + "'" + $wez.Substring($m.Index + $m.Length)
                 Write-Text $wezPath $wez2
                 $feitos += 'fundo do WezTerm reapontado'
