@@ -13,7 +13,7 @@ param(
     [Parameter(Position = 1)][string]$Arg
 )
 
-$root    = Join-Path $env:USERPROFILE 'Documents\my\Terminal Windows'
+$root    = Split-Path $PSScriptRoot -Parent
 $logoDir = Join-Path $root 'logos'
 $bgDir   = Join-Path $root 'backgrounds'
 $wtPath  = Join-Path $env:LOCALAPPDATA 'Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json'

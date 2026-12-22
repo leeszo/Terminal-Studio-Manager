@@ -21,7 +21,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$root      = Join-Path $env:USERPROFILE 'Documents\my\Terminal Windows'
+$root      = Split-Path $PSScriptRoot -Parent
 $themesDir = Join-Path $root 'Themes'
 $applyPs1  = Join-Path $themesDir '_aplicar.ps1'
 $activeTxt = Join-Path $themesDir 'active.txt'

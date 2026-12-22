@@ -176,22 +176,41 @@ function Get-PathStatus {
     $wt = Read-Text $wtPath
     $wez = Read-Text $wezPath
 
-    $wtOk = $true
-    if ($wt -and $wt.Contains('Terminal Windows')) { $wtOk = $wt.Contains($root.Replace('\', '\\')) }
-
     if ($root.StartsWith($env:USERPROFILE, [StringComparison]::OrdinalIgnoreCase)) {
         $relPath = $root.Substring($env:USERPROFILE.Length).TrimStart('\')
     } else { $relPath = $root }
 
+    # Windows Terminal: confere se o fundo aponta para a pasta atual do projeto
+    $wtOk = $true
+    try {
+        if ($wt) {
+            $jwt = $wt | ConvertFrom-Json
+            if ($jwt.profiles -and $jwt.profiles.defaults -and $jwt.profiles.defaults.backgroundImage) {
+                $wtBg = [string]$jwt.profiles.defaults.backgroundImage
+                if ($wtBg.StartsWith((Join-Path $root 'backgrounds'), [StringComparison]::OrdinalIgnoreCase)) { $wtOk = $true }
+                elseif ($wtBg -match '(?i)\\Terminal( Windows|-Studio)\\backgrounds\\') { $wtOk = $false }
+            }
+        }
+    } catch { }
+
+    # WezTerm: confere o bg_dir contra a pasta atual do projeto
     $wezOk = $true
-    if ((Test-Path $wezPath) -and $wez.Contains('Terminal Windows')) {
-        $wezOk = $wez.Contains($root.Replace('\', '/')) -or $wez.Contains($relPath.Replace('\', '/'))
+    if (Test-Path $wezPath) {
+        $m = [regex]::Match($wez, "bg_dir\s*=\s*wezterm\.home_dir\s*\.\.\s*'([^']*)'")
+        if ($m.Success) {
+            $esperado = '/' + ($relPath -replace '\\', '/') + '/backgrounds'
+            $atual = $m.Groups[1].Value
+            if ($atual.TrimEnd('/') -ieq $esperado.TrimEnd('/')) { $wezOk = $true }
+            elseif ($atual -match '(?i)Terminal( Windows|-Studio)/backgrounds') { $wezOk = $false }
+        }
     }
+
+    $binAtual = (($userPath -split ';') | Where-Object { $_ -and ($_ -ieq (Join-Path $root 'bin') -or $_ -match '(?i)\\Terminal( Windows|-Studio)\\bin$') } | Select-Object -First 1)
 
     [pscustomobject]@{
         raiz     = $root
         perfil   = [pscustomobject]@{ ok = ($prof.Contains($root) -or $prof.Contains($relPath)); arquivo = $profilePath }
-        path     = [pscustomobject]@{ ok = (($userPath -split ';') -contains (Join-Path $root 'bin')); valor = (($userPath -split ';') | Where-Object { $_ -like '*Terminal Windows*' }) }
+        path     = [pscustomobject]@{ ok = (($userPath -split ';') -contains (Join-Path $root 'bin')); valor = $binAtual }
         wt       = [pscustomobject]@{ ok = $wtOk; arquivo = $wtPath }
         wezterm  = [pscustomobject]@{ ok = $wezOk; arquivo = $wezPath }
     }
@@ -521,15 +540,29 @@ function Invoke-FixPaths {
         $rel = $root.Substring($env:USERPROFILE.Length).TrimStart('\')
     }
     else { $rel = $root }
+    $relThemes = "$rel\Themes"
+    $rootThemes = "$root\Themes"
 
-    # perfil do PowerShell
+    # perfil do PowerShell: troca qualquer caminho antigo do projeto pelo atual
     if (Test-Path $profilePath) {
         $t = Read-Text $profilePath
         $antes = $t
-        $t = $t.Replace("'Documents\my\Terminal Windows\Themes'", "'$rel\Themes'")
-        $t = $t.Replace("'Documents\my\Terminal Windows'", "'$rel'")
-        $t = $t.Replace(($env:USERPROFILE + '\Documents\my\Terminal Windows\Themes'), ($root + '\Themes'))
-        $t = $t.Replace(($env:USERPROFILE + '\Documents\my\Terminal Windows'), $root)
+        # 1) caminho absoluto entre aspas (ex.: 'C:\Users\...\Terminal Windows\Themes')
+        $t = [regex]::Replace($t, "'[A-Za-z]:\\[^'\r\n]*(?:Terminal Windows|Terminal-Studio)(?:\\Themes)?'", {
+            param($m)
+            if ($m.Value -match '(?i)\\Themes''$') { "'$rootThemes'" } else { "'$root'" }
+        })
+        # 2) caminho relativo entre aspas (ex.: 'Documents\Projeto Padrão\Terminal-Studio')
+        $t = [regex]::Replace($t, "'[^':\r\n]*(?:Terminal Windows|Terminal-Studio)(?:\\Themes)?'", {
+            param($m)
+            if ($m.Value -match '(?i)\\Themes''$') { "'$relThemes'" } else { "'$rel'" }
+        })
+        # 3) caminho absoluto sem aspas
+        $abs = [regex]::Escape($env:USERPROFILE) + '[^''"\r\n]*(?:Terminal Windows|Terminal-Studio)(?:\\Themes)?'
+        $t = [regex]::Replace($t, $abs, {
+            param($m)
+            if ($m.Value -match '(?i)\\Themes$') { $rootThemes } else { $root }
+        })
         if ($t -ne $antes) { Write-Text $profilePath $t; $feitos += 'perfil do PowerShell atualizado' }
     }
 
@@ -538,8 +571,9 @@ function Invoke-FixPaths {
     $segs = @($up -split ';')
     $mudouPath = $false
     $novos = @()
+    $binNovo = Join-Path $root 'bin'
     foreach ($s in $segs) {
-        if ($s -like '*Terminal Windows\bin' -and $s -ne (Join-Path $root 'bin')) { $novos += (Join-Path $root 'bin'); $mudouPath = $true }
+        if ($s -and $s -ne $binNovo -and $s -match '(?i)\\Terminal( Windows|-Studio)\\bin$') { $novos += $binNovo; $mudouPath = $true }
         elseif ($s) { $novos += $s }
     }
     if ($mudouPath) {
@@ -548,27 +582,32 @@ function Invoke-FixPaths {
         $feitos += 'PATH do usuário atualizado'
     }
 
-    # Windows Terminal
+    # Windows Terminal: reaponta o fundo do projeto
     if (Test-Path $wtPath) {
         $raw = Read-Text $wtPath
-        if ($raw.Contains('Terminal Windows')) {
-            $m = [regex]::Match($raw, '("backgroundImage"\s*:\s*")[^"]*(\\\\backgrounds\\\\background\.[A-Za-z0-9]+)"')
-            if ($m.Success) {
-                $novoEsc = $root.Replace('\', '\\') + '\\backgrounds\\background.gif'
-                $raw2 = $raw.Substring(0, $m.Index) + $m.Groups[1].Value + $novoEsc + '"' + $raw.Substring($m.Index + $m.Length)
+        $m = [regex]::Match($raw, '("backgroundImage"\s*:\s*")((?:[^"\\]|\\.)*?)(")')
+        if ($m.Success) {
+            $atual = $m.Groups[2].Value.Replace('\\', '\')
+            $baseBg = Join-Path $root 'backgrounds'
+            if (-not $atual.StartsWith($baseBg, [StringComparison]::OrdinalIgnoreCase) -and $atual -match '(?i)\\Terminal( Windows|-Studio)\\backgrounds\\') {
+                $arq = Split-Path $atual -Leaf
+                if (-not $arq) { $arq = 'background.gif' }
+                $novoEsc = ($baseBg + '\' + $arq).Replace('\', '\\')
+                $raw2 = $raw.Substring(0, $m.Index) + $m.Groups[1].Value + $novoEsc + $m.Groups[3].Value + $raw.Substring($m.Index + $m.Length)
                 try { $raw2 | ConvertFrom-Json | Out-Null; Write-Text $wtPath $raw2; $feitos += 'fundo do Windows Terminal reapontado' }
                 catch { }
             }
         }
     }
 
-    # WezTerm
+    # WezTerm: reaponta o bg_dir do projeto
     if (Test-Path $wezPath) {
         $wez = Read-Text $wezPath
-        if ($wez -match 'Terminal Windows') {
+        $m = [regex]::Match($wez, "(bg_dir\s*=\s*wezterm\.home_dir\s*\.\.\s*')([^']*)'")
+        if ($m.Success) {
             $novo = '/' + ($rel -replace '\\', '/') + '/backgrounds'
-            $m = [regex]::Match($wez, "(bg_dir\s*=\s*wezterm\.home_dir\s*\.\.\s*')[^']*'")
-            if ($m.Success) {
+            $atual = $m.Groups[2].Value
+            if ($atual.TrimEnd('/') -ine $novo.TrimEnd('/') -and $atual -match '(?i)Terminal( Windows|-Studio)/backgrounds') {
                 $wez2 = $wez.Substring(0, $m.Index) + $m.Groups[1].Value + $novo + "'" + $wez.Substring($m.Index + $m.Length)
                 Write-Text $wezPath $wez2
                 $feitos += 'fundo do WezTerm reapontado'
